@@ -1,0 +1,78 @@
+﻿<Window x:Class="control_work_20_11_2026_WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:control_work_20_11_2026_WPF"
+        mc:Ignorable="d"
+       Title="Менеджер проектов" Height="650" Width="1100">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Menu Grid.Row="0">
+            <MenuItem Header="Файл">
+                <MenuItem Header="О программе" Command="{Binding AboutCommand}"/>
+                <MenuItem Header="Выход" Command="{Binding ExitCommand}"/>
+            </MenuItem>
+        </Menu>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="5,25,5,5">
+            <Button Content="Новый проект" Width="120" Margin="5"
+                    Command="{Binding AddProjectCommand}"/>
+            <Button Content="Редактировать" Width="120" Margin="5"
+                    Command="{Binding EditProjectCommand}"/>
+            <Button Content="Удалить" Width="120" Margin="5"
+                    Command="{Binding DeleteProjectCommand}"/>
+            <Button Content="Подробнее" Width="120" Margin="5"
+                    Command="{Binding ShowDetailsCommand}"/>
+            <Separator/>
+            <TextBox Width="200" Margin="5"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+            <ComboBox Width="150" Margin="5"
+                      SelectedValue="{Binding FilterStatus}"
+                      SelectedValuePath="Content">
+                <ComboBoxItem Content="Все статусы"/>
+                <ComboBoxItem Content="Планирование"/>
+                <ComboBoxItem Content="В работе"/>
+                <ComboBoxItem Content="Завершён"/>
+                <ComboBoxItem Content="Отменён"/>
+            </ComboBox>
+            <ComboBox Width="150" Margin="5"
+                      SelectedValue="{Binding FilterPriority}"
+                      SelectedValuePath="Content">
+                <ComboBoxItem Content="Все приоритеты"/>
+                <ComboBoxItem Content="Низкий"/>
+                <ComboBoxItem Content="Средний"/>
+                <ComboBoxItem Content="Высокий"/>
+                <ComboBoxItem Content="Критический"/>
+            </ComboBox>
+        </StackPanel>
+
+        <DataGrid Grid.Row="1" AutoGenerateColumns="False" Margin="5"
+                  ItemsSource="{Binding FilteredProjects}"
+                  SelectedItem="{Binding SelectedProject}"
+                  CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                <DataGridTextColumn Header="Менеджер" Binding="{Binding Manager, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Приоритет" Binding="{Binding Priority, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Начало" Binding="{Binding StartDate, UpdateSourceTrigger=PropertyChanged ,StringFormat=dd.MM.yyyy}"/>
+                <DataGridTextColumn Header="Дедлайн" Binding="{Binding Deadline, UpdateSourceTrigger=PropertyChanged, StringFormat=dd.MM.yyyy}"/>
+                <DataGridTextColumn Header="Прогресс, %" Binding="{Binding Progress}"/>
+                <DataGridTextColumn Header="Задач" Binding="{Binding TasksCount, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Бюджет" Binding="{Binding Budget, UpdateSourceTrigger=PropertyChanged, StringFormat=N0}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="5">
+            <TextBlock Margin="5" Text="{Binding StatusText, UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Margin="5" Text="{Binding BudgetText, UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Margin="5" Text="{Binding ProgressText, UpdateSourceTrigger=PropertyChanged}"/>
+        </StackPanel>
+    </Grid>
+</Window>

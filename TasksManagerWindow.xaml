@@ -1,0 +1,44 @@
+﻿<Window x:Class="control_work_20_11_2026_WPF.TasksManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:control_work_20_11_2026_WPF"
+        mc:Ignorable="d"
+       Title="Задачи проекта" Height="400" Width="470"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ListBox x:Name="TasksListBox" Grid.Row="0"
+                 ItemsSource="{Binding Tasks}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Title}" Width="250"/>
+                        <TextBlock Text="{Binding Status}" FontWeight="Bold"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="1" Margin="0,10,0,0">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <TextBox x:Name="TaskTitleTextBox" Width="250" Margin="0,0,5,0"/>
+                <Button Content="Добавить" Width="80" Margin="0,0,5,0" Click="AddTask_Click"/>
+                <Button Content="Удалить" Width="80" Click="DeleteTask_Click"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <ComboBox x:Name="TaskStatusComboBox" Width="250" Margin="0,0,5,0">
+                    <ComboBoxItem Content="Новая"/>
+                    <ComboBoxItem Content="В работе"/>
+                    <ComboBoxItem Content="Готова"/>
+                </ComboBox>
+                <Button Content="Сменить статус" Width="165" Click="ChangeStatus_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
